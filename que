@@ -14,6 +14,9 @@ def next_question():
     amount = randint(0, len(q_spisok)-1)
     q = q_spisok[amount]
     window.total += 1
+    print('Всего вопросов:',window.total)
+    print('Всего правильных ответов:',window.score)
+    print('Рейтинг:',(window.score/window.total)*100)
     ask(q)
 
 def click_ok():
@@ -30,9 +33,6 @@ def check_answer():
     if answers[0].isChecked():
         show_correct('Правильно')
         window.score += 1
-        print(window.total)
-        print(window.score)
-        print((window.score/window.total)*100)
     elif answers[1].isChecked() or answers[2].isChecked() or answers[3].isChecked():
         show_correct('Неправильно')
 
@@ -130,11 +130,13 @@ q2 = Question('Зачем люди ходят?','За пивом','Ноги','П
 q3 = Question('В каком году произошла Отечественая война?','1812','1941','1487','988')
 q4 = Question('Когда появился майнкрафт?(не бета и не альфа)','2012','2009','2025','целевая 2015')
 q5 = Question('Кто мер Курска?','Глеб Борисович','Евгений Маслов','z','Ну вот этот')
+q6 = Question('Кто самый крутой на земле?','Игоречек','Мы','Энштейн','Человек')
 q_spisok.append(q1)
 q_spisok.append(q2)
 q_spisok.append(q3)
 q_spisok.append(q4)
 q_spisok.append(q5)
+q_spisok.append(q6)
 ask(q)
 
 
